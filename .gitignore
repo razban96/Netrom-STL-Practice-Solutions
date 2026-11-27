@@ -1,0 +1,13 @@
+# CLion & CMake build directories
+cmake-build-*/
+build/
+.idea/
+
+# Compiled binaries
+*.exe
+*.out
+*.o
+*.obj
+
+# Local generated output in any problem's IO folder
+**/IO/my_output.txt
