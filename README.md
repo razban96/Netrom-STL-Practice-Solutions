@@ -32,11 +32,11 @@ Netrom-STL-Template/
 ## Cum începi rapid (Examen / Practică)
 
 1. Apasă **Use this template** pe GitHub (sau clonează repository-ul local) și deschide folderul în **CLion**.
-2. Deschide `problems/template1/IO/` și pune fișierele primite (`input.txt`/`output.txt` sau `input1.txt`–`input4.txt` și `output1.txt`–`output4.txt`). Opțional, poți salva și enunțul `.pdf` direct în `problems/template1/`.
+2. Deschide `problems/Vector-Iterator` și pune fișierele primite (`input.txt`/`output.txt` sau `input1.txt`–`input4.txt` și `output1.txt`–`output4.txt`). Opțional, poți salva și enunțul `.pdf` direct în `problems/Vector-Iterator`.
 3. Dă **Reload CMake Project** în CLion (dacă ai adăugat fișiere noi în `IO/`).
-4. Scrie rezolvarea în funcția `solve()` din `problems/template1/main.cpp` folosind normal `cin` și `cout`.
+4. Scrie rezolvarea în funcția `solve()` din `problems/Vector-Iterator` folosind normal `cin` și `cout`.
 5. Rulează verificarea automată pe toate testele selectând target-ul **`test_template1`** din colțul dreapta-sus al CLion și apăsând **Run**.
-6. La final, încarcă pe platforma de evaluare **doar fișierul `.cpp`** (`problems/template1/main.cpp`).
+6. La final, încarcă pe platforma de evaluare **doar fișierul `.cpp`** (`problems/Vector-Iterator`).
 
 ---
 

@@ -71,7 +71,7 @@ struct IoRedirector
 #endif
 
 // Implementeaza cerintele problemei folosind cin / cout
-void solve() {}
+string solve() {}
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
 {
