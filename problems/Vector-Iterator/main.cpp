@@ -25,7 +25,7 @@
 using namespace std;
 
 // Seteaza "" pentru input.txt, "1" pentru input1.txt, "2" pentru input2.txt etc.
-#define TEST_ID "1"
+#define TEST_ID "3"
 
 #ifdef LOCAL
 struct IoRedirector
@@ -96,48 +96,72 @@ void solve()
         cin >> item.itemName >> item.itemPrice >> item.quantity >> item.expireDate;
     }
 
+    // sort the stockItems by expiryDate so we always find
+    // the item with the earliest expiry
+    sort(stockItems.begin(),
+         stockItems.end(),
+         [](const marketItem& a, const marketItem& b) { return a.expireDate < b.expireDate; });
+
     unsigned int offers; // how many offers we have
     cin >> offers;
 
     while (offers--)
     {
+        // for a given date, we have n offers
         unsigned int offerDate, offerTypes;
         cin >> offerDate >> offerTypes;
 
         while (offerTypes--)
         {
-            marketItem offer; // current offer details
+            marketItem offer;
             cin >> offer.itemName >> offer.itemPrice >> offer.quantity;
             offer.expireDate = offerDate;
 
-            //
+            double totalSold = 0;
+
             auto it = find_if(stockItems.begin(),
                               stockItems.end(),
                               [&offer](const marketItem& item)
                               { return offer.itemName == item.itemName; });
 
-            while (it != stockItems.end())
+            while (it != stockItems.end() && offer.quantity > 0)
             {
-                // check if offerprice is better than production price
-                // and also if expiry date is valid
-                if (offer.itemPrice > it->itemPrice || offer.expireDate < it->expireDate)
+                if (offer.itemPrice >= it->itemPrice && offer.expireDate < it->expireDate) // good
                 {
+                    const double sold = min(offer.quantity, it->quantity); // what we can sell
+                    totalSold += sold;
+                    totalRevenue += sold * offer.itemPrice;
 
-                    totalRevenue += offer.itemPrice * max(offer.quantity, it->quantity);
-                    cout << offer.itemName << " " << offer.quantity << '\n';
-                    if (offer.quantity >= it->quantity)
+                    offer.quantity -= sold;
+                    it->quantity -= sold;
+                    if (it->quantity == 0)
+                    {
                         stockItems.erase(it);
-                    else
-                        offer.quantity -= it->quantity;
+                    }
                 }
-                // retry to find offer item within our stock
+                else if (offer.expireDate >= it->expireDate) // item is expired
+                {
+                    stockItems.erase(it);
+                }
+                else // offer isn't good, we skip
+                {
+                    break;
+                }
+
+                // search for next item we need
                 it = find_if(stockItems.begin(),
                              stockItems.end(),
                              [&offer](const marketItem& item)
                              { return offer.itemName == item.itemName; });
             }
+
+            if (totalSold > 0)
+            {
+                cout << offer.itemName << " " << totalSold << '\n';
+            }
         }
     }
+    cout << totalRevenue << '\n';
 }
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char* argv[])
